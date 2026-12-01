@@ -4,6 +4,8 @@ class QueryListController < ApplicationController
   include Blacklight::Searchable
   include PermittedSearchParams
 
+  bot_challenge only: :show, if: -> { query_list_challenge? }
+
   caches_action :show, expires_in: 1.hours, cache_path: Proc.new { |c| c.request.url }
   prepend_before_action :permit_query_list_search_parameters, only: :show
 
@@ -16,6 +18,12 @@ class QueryListController < ApplicationController
   end
 
   private
+
+    def query_list_challenge?
+      Flipflop.bot_challenge? &&
+        request.headers["X-Query-List-Fetch"] != "true" &&
+        (current_user.nil? || current_user.guest?)
+    end
 
     def permit_query_list_search_parameters
       fields = [ :footer_field, :filter_id ]

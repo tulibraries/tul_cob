@@ -20,7 +20,10 @@ import { Controller } from "@hotwired/stimulus"
     load() {
       fetch(this.data.get("url"), {
         credentials: "same-origin",
-        headers: { "X-CSRF-Token": getMetaValue("csrf-token") },
+        headers: {
+          "X-CSRF-Token": getMetaValue("csrf-token"),
+          "X-Query-List-Fetch": "true",
+        },
         signal: this.abortController.signal,
       })
       .then(response => response.text())
