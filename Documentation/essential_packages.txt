@@ -2,4 +2,6 @@ express
 minimatch
 ajv
 zlib
+libcrypto3
+libssl3
 net-imap

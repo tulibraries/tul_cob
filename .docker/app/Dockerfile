@@ -89,7 +89,8 @@ RUN apk add -U --no-cache \
     libxslt=${LIBXSLT_VERSION} \
     postgresql17-client=${POSTGRESQL_VERSION} \
     shared-mime-info=2.4-r7 \
-    tzdata=${TZDATA_VERSION}
+    tzdata=${TZDATA_VERSION} && \
+    apk del ssl_client
 
 # Copy compiled gems and assets from the builder stage
 COPY --from=builder /usr/local/bundle /usr/local/bundle

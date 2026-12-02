@@ -43,6 +43,7 @@ build:
   extends: .build_and_scan_image
   variables:
     DF: ".docker/app/Dockerfile"
+    ASSUME_ESSENTIAL: "true"
   except:
     - tags
     
