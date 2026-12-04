@@ -20,8 +20,11 @@ module BentoSearch
     def build_search_service(user_params)
       config = blacklight_config
       search_state = Blacklight::SearchState.new(user_params, config)
+      search_service = search_service_class.new(config:, search_state:)
 
-      search_service_class.new(config:, search_state:)
+      return search_service unless quoted_query?(user_params[:q])
+
+      ::QuotedSearchFallbackService.new(search_service, config)
     end
 
     def proc_availability_facet_only
@@ -72,5 +75,15 @@ module BentoSearch
       link_text = "See all catalog results"
       helper.link_to link_text, url, class: "bento-full-results"
     end
+
+    private
+
+      def quoted_query?(query)
+        query = query.to_s.strip
+        return false if query.length < 2
+
+        quote = query[0]
+        %w[" '].include?(quote) && query[-1] == quote
+      end
   end
 end
