@@ -36,4 +36,32 @@ RSpec.describe BentoSearch, type: :search_engine do
       expect(_builder.processor_chain.last).to eq(:availability_facet_only)
     end
   end
+
+  describe "#build_search_service" do
+    let(:config) { SearchController.blacklight_config }
+    let(:search_service) { instance_double(Blacklight::SearchService) }
+    let(:search_service_class) { class_double(Blacklight::SearchService) }
+
+    before do
+      allow(search_engine).to receive(:blacklight_config).and_return(config)
+      allow(search_engine).to receive(:search_service_class).and_return(search_service_class)
+      allow(search_service_class).to receive(:new).and_return(search_service)
+    end
+
+    after do
+      config.solr_path = "search"
+    end
+
+    it "wraps quoted queries with the quoted search fallback service" do
+      service = search_engine.build_search_service(q: '"journaling"')
+
+      expect(service).to be_a(QuotedSearchFallbackService)
+    end
+
+    it "uses the normal search service for unquoted queries" do
+      service = search_engine.build_search_service(q: "journaling")
+
+      expect(service).to eq(search_service)
+    end
+  end
 end

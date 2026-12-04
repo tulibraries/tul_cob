@@ -742,29 +742,12 @@ class CatalogController < ApplicationController
 
     class QuotedSearchFallbackService
       def initialize(search_service, controller)
-        @search_service = search_service
-        @controller = controller
+        @service = ::QuotedSearchFallbackService.new(search_service, controller.blacklight_config)
       end
 
       def search_results(...)
-        original_solr_path = @controller.blacklight_config.solr_path
-        exact_results = @search_service.search_results(...)
-        return exact_results unless zero_results?(exact_results)
-
-        @controller.blacklight_config.solr_path = "search"
-        @search_service.search_results(...)
-      ensure
-        if defined?(original_solr_path)
-          @controller.blacklight_config.solr_path = original_solr_path
-        end
+        @service.search_results(...)
       end
-
-      private
-
-        def zero_results?(results)
-          response = results.is_a?(Array) ? results.first : results
-          response.respond_to?(:total) && response.total.to_i.zero?
-        end
     end
 
     def quoted_search?
@@ -872,7 +855,7 @@ class CatalogController < ApplicationController
     def permit_catalog_action_parameters
       keys = case action_name
              when "availability"
-               %i[id_list]
+          %i[id_list format]
              when "email"
                %i[to message]
              when "purchase_order", "purchase_order_action"
