@@ -855,7 +855,7 @@ class CatalogController < ApplicationController
     def permit_catalog_action_parameters
       keys = case action_name
              when "availability"
-          %i[id_list format]
+               %i[id_list format]
              when "email"
                %i[to message]
              when "purchase_order", "purchase_order_action"
