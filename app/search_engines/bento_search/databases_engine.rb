@@ -18,5 +18,11 @@ module BentoSearch
       link_text = "See all #{total} results"
       helper.link_to link_text, url, class: "bento-full-results bento_databases_header"
     end
+
+    private
+
+      def quoted_search_fallback?
+        false
+      end
   end
 end

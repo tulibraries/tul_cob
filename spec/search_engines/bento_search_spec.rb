@@ -63,5 +63,27 @@ RSpec.describe BentoSearch, type: :search_engine do
 
       expect(service).to eq(search_service)
     end
+
+    it "uses the normal search service for quoted catalog queries when the fallback is disabled" do
+      allow(search_engine).to receive(:quoted_search_fallback?).and_return(false)
+
+      service = search_engine.build_search_service(q: '"journaling"')
+
+      expect(service).to eq(search_service)
+    end
+  end
+
+  describe "catalog-only quoted search fallback" do
+    it "does not apply to database searches" do
+      database_engine = BentoSearch.get_engine("databases")
+
+      expect(database_engine.send(:quoted_search_fallback?)).to be(false)
+    end
+
+    it "does not apply to library website searches" do
+      web_content_engine = BentoSearch.get_engine("library_website")
+
+      expect(web_content_engine.send(:quoted_search_fallback?)).to be(false)
+    end
   end
 end
