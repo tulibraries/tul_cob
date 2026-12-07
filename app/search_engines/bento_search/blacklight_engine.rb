@@ -22,7 +22,7 @@ module BentoSearch
       search_state = Blacklight::SearchState.new(user_params, config)
       search_service = search_service_class.new(config:, search_state:)
 
-      return search_service unless quoted_query?(user_params[:q])
+      return search_service unless quoted_query?(user_params[:q]) && quoted_search_fallback?
 
       ::QuotedSearchFallbackService.new(search_service, config)
     end
@@ -77,6 +77,10 @@ module BentoSearch
     end
 
     private
+
+      def quoted_search_fallback?
+        true
+      end
 
       def quoted_query?(query)
         query = query.to_s.strip
