@@ -51,7 +51,7 @@ attach:
 
 # CI Specific Targets
 add-testing-deps:
-	$(DOCKER) exec app apk add -U --no-cache chromium chromium-chromedriver
+	$(DOCKER) exec app apk add -U --no-cache chromium
 
 ci-copy-bundle-files-to-local:
 	docker cp tul_cob-app-1:/app/vendor/bundle vendor/
