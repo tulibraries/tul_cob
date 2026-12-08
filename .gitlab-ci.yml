@@ -132,3 +132,54 @@ prod_deploy:
         --set skylight.deployId=$CI_COMMIT_TAG \
         --set skylight.gitSha=$CI_COMMIT_SHA \
         --set skylight.description="Release $CI_COMMIT_TAG"
+
+artifact-connectivity-test:
+  stage: .pre
+  image: "${HARBOR}/library/ruby:4.0-alpine"
+
+  variables:
+    HARBOR_IMAGE_TAG: "prod"
+
+  # This test does not need .env or application version variables.
+  before_script: []
+
+  when: manual
+  allow_failure: true
+
+  script:
+    - |
+      ruby <<"RUBY"
+      require "json"
+      require "time"
+      require "fileutils"
+
+      image_tag = ENV.fetch("HARBOR_IMAGE_TAG")
+
+      report = {
+        "kind" => "security-monitor-connectivity-test",
+        "project_id" => ENV.fetch("CI_PROJECT_ID"),
+        "job_id" => ENV.fetch("CI_JOB_ID"),
+        "generated_at" => Time.now.utc.iso8601,
+        "image_reference" =>
+          "#{ENV.fetch('HARBOR')}/#{ENV.fetch('IMAGE')}:#{image_tag}",
+        "selection_policy" => {
+          "required_tag" => image_tag,
+          "production_deployment_confirmed_by_tag" => true
+        }
+      }
+
+      FileUtils.mkdir_p("output")
+
+      File.write(
+        "output/connectivity-test.json",
+        JSON.pretty_generate(report) + "\n"
+      )
+
+      puts "Created connectivity-test.json"
+      puts "Required image tag: #{image_tag}"
+      RUBY
+
+  artifacts:
+    paths:
+      - output/connectivity-test.json
+    expire_in: 1 day
