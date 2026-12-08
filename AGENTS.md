@@ -53,7 +53,7 @@
 - Standard suite without ingest: `bundle exec rspec` (ensure Solr fixtures loaded first).
 - Dockerized tests: `make test` (runs rails ci inside app container).
 - Specific spec example: `bundle exec rspec spec/controllers/items_controller_spec.rb:12`.
-- System/JS Capybara uses headless Chrome; ensure chromium/chromedriver installed (brew install chromiumdriver).
+- System/JS Capybara uses Cuprite with headless Chrome or Chromium; ChromeDriver is not required. Set BROWSER_PATH for a nonstandard browser location.
 - DatabaseCleaner truncation strategy runs before suite (see spec/rails_helper.rb).
 
 ## Test commands (JavaScript)
@@ -133,7 +133,7 @@
 ## Testing style (Ruby)
 - Place shared helpers in `spec/support`; already auto-required in rails_helper.
 - Use FactoryBot for data setup; factories live under spec/factories (auto-loaded via factory_bot_rails).
-- System/feature specs use Capybara headless chrome (`:chrome_headless` driver configured).
+- System/feature specs use Capybara with headless Chrome or Chromium (`:cuprite` driver configured).
 - DatabaseCleaner truncation strategy in before(:suite); leave transactional fixtures enabled.
 - For controller specs include Devise test helpers (already configured).
 - Use rspec metadata `:type` inferred from directory; avoid duplicating `_spec.rb` in support files.

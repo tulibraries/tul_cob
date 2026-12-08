@@ -10,25 +10,22 @@ require "spec_helper"
 require "rspec/rails"
 require "capybara/rspec"
 require "capybara/rails"
-require "selenium-webdriver"
+require "capybara/cuprite"
 require "view_component/test_helpers"
 
 # Add additional requires below this line. Rails is not loaded until this point!
 Capybara.default_max_wait_time = 5
 
-Capybara.register_driver :chrome_headless do |app|
-  Capybara::Selenium::Driver.new(
+Capybara.register_driver :cuprite do |app|
+  Capybara::Cuprite::Driver.new(
     app,
-    browser: :chrome,
-    options: Selenium::WebDriver::Chrome::Options.new(
-      args: %w[no-sandbox headless disable-gpu disable-dev-shm-usage]
-    )
+    browser_options: { "no-sandbox" => nil, "disable-dev-shm-usage" => nil }
   )
 end
 
 # Capybara
 Capybara.configure do |config|
-  config.javascript_driver = :chrome_headless # This is slower
+  config.javascript_driver = :cuprite
 end
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are

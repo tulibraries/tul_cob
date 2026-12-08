@@ -57,7 +57,7 @@ jobs:
           exit 1
 
       - name: Install browser dependencies
-        run: $DC apk add -U --no-cache chromium chromium-chromedriver
+        run: $DC apk add -U --no-cache chromium
 
       - name: Install gems inside container (uses cache tarballs)
         run: $DC sh -c 'bundle config unset without || true; BUNDLE_WITHOUT= bundle install --jobs 4 --retry 3'

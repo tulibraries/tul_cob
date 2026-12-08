@@ -44,16 +44,16 @@ RSpec.feature "Advanced Search" do
     80.times do
       break if input.matches_css?(":focus", wait: 0)
 
-      page.driver.browser.switch_to.active_element.send_keys(:tab)
+      page.driver.send_keys(:tab)
     end
 
     expect(input).to match_css(":focus")
     expect(select.value).to eq([])
-    input.send_keys(:arrow_down)
+    input.send_keys(:down)
     first_option = availability.find(".ts-dropdown .option.active")["data-value"]
-    input.send_keys(:arrow_down)
+    input.send_keys(:down)
     expect(availability.find(".ts-dropdown .option.active")["data-value"]).not_to eq(first_option)
-    input.send_keys(:arrow_up)
+    input.send_keys(:up)
     expect(availability.find(".ts-dropdown .option.active")["data-value"]).to eq(first_option)
     expect(select.value).to eq([])
 
@@ -61,14 +61,14 @@ RSpec.feature "Advanced Search" do
     expect(input).not_to match_css(":focus")
     expect(select.value).to eq([])
 
-    page.driver.browser.switch_to.active_element.send_keys([:shift, :tab])
+    page.driver.send_keys([:shift, :tab])
     expect(input).to match_css(":focus")
-    input.send_keys(:arrow_down)
+    input.send_keys(:down)
     chosen_value = availability.find(".ts-dropdown .option.active")["data-value"]
     input.send_keys(:enter)
     expect(select.value).to eq([chosen_value])
 
-    input.send_keys(:arrow_down)
+    input.send_keys(:down)
     expect(availability.find(".ts-dropdown .option.active")["data-value"]).not_to eq(chosen_value)
     input.send_keys(:tab)
     expect(input).not_to match_css(":focus")

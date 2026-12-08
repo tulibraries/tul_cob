@@ -123,8 +123,7 @@ If Docker is available, we defined a Makefile with many useful commands.
 * To enter into the solr container, run ```make tty-solr```
 * To run the linter, run ```make lint```
 * To run the Ruby tests, run ```make test```
-  * Some tests require chromium driver to be installed on system.
-    * On macs, run: `brew install chromiumdriver`
+  * JavaScript feature specs use Cuprite with headless Chrome or Chromium. Install Google Chrome locally, or run `make add-testing-deps` for the Docker app container. ChromeDriver is not required.
 * To run Javascript tests, run ```make test-js```
 * To load sample data, run ```DO_INGEST=yes make up``` or ```make load-data```
 * To reload solr configs, run ```make reload-configs```
@@ -211,5 +210,9 @@ Note: If you make an update to cob_web_index, you will need to run `bundle updat
 `bundle exec rails ci` will ingest the test records, and run your test suite.
 
 `bundle exec rspec` assuming you already have the test records in your test solr.
+
+JavaScript feature specs (`js: true`) use Cuprite. Install Google Chrome or Chromium before running them; Cuprite discovers the browser automatically. For a browser in a nonstandard location, set `BROWSER_PATH=/absolute/path/to/browser` when running RSpec. CI and `make add-testing-deps` install Chromium without ChromeDriver.
+
+Run `bundle exec rspec --tag js` to check only the JavaScript feature specs.
 
 `bundle exec rubocop` to run the trails linter, use the -A flag to autocorrect autocorrectables.

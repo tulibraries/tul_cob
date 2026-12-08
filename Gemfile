@@ -94,11 +94,11 @@ end
 
 group :test do
   gem "capybara", "~> 3"
+  gem "cuprite"
   gem "database_cleaner"
   gem "factory_bot_rails"
   gem "rails-controller-testing"
   gem "rspec-rails"
-  gem "selenium-webdriver"
   gem "simplecov"
   gem "simplecov-lcov"
   gem "spring"
