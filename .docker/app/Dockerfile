@@ -29,7 +29,7 @@ RUN apk add -U --no-cache \
     bash=${BASH_VERSION} \
     build-base=0.5-r4 \
     git=2.56.1-r0 \
-    yaml=0.2.5-r2 \
+    yaml=0.2.7-r0 \
     yaml-dev=0.2.7-r0 \
     libxslt-dev=${LIBXSLT_VERSION} \
     libffi-dev=3.8.2-r1 \
@@ -85,7 +85,7 @@ ENV RAILS_ENV=${RAILS_ENV} \
 RUN apk add -U --no-cache \
     bash=${BASH_VERSION} \
     jemalloc=5.3.0-r6 \
-    libc6-compat=1.1.0-r4 \
+    libc6-compat=1.1.0-r5 \
     libxslt=${LIBXSLT_VERSION} \
     postgresql17-client=${POSTGRESQL_VERSION} \
     shared-mime-info=2.4-r7 \
