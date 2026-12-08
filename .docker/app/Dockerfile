@@ -1,8 +1,8 @@
 # hadolint ignore=DL3006,DL3026
 ARG BASE_IMAGE="harbor.k8s.temple.edu/library/ruby:4.0-alpine"
-ARG BASH_VERSION="5.3.9-r1"
+ARG BASH_VERSION="5.3.9-r2"
 ARG LIBXSLT_VERSION="1.1.43-r4"
-ARG POSTGRESQL_VERSION="17.12-r0"
+ARG POSTGRESQL_VERSION="17.12-r1"
 ARG TZDATA_VERSION="2026f-r0"
 
 # ==========================================
@@ -28,11 +28,11 @@ ENV RAILS_ENV=${RAILS_ENV}
 RUN apk add -U --no-cache \
     bash=${BASH_VERSION} \
     build-base=0.5-r4 \
-    git=2.54.1-r0 \
+    git=2.56.1-r0 \
     yaml=0.2.5-r2 \
-    yaml-dev=0.2.5-r2 \
+    yaml-dev=0.2.7-r0 \
     libxslt-dev=${LIBXSLT_VERSION} \
-    libffi-dev=3.8.2-r0 \
+    libffi-dev=3.8.2-r1 \
     postgresql17-dev=${POSTGRESQL_VERSION} \
     tzdata=${TZDATA_VERSION}
 
