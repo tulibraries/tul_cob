@@ -32,7 +32,7 @@ RUN apk add -U --no-cache \
     yaml=0.2.7-r0 \
     yaml-dev=0.2.7-r0 \
     libxslt-dev=${LIBXSLT_VERSION} \
-    libffi-dev=3.8.2-r1 \
+    libffi-dev=3.8.3-r0 \
     postgresql17-dev=${POSTGRESQL_VERSION} \
     tzdata=${TZDATA_VERSION}
 
