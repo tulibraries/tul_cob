@@ -117,7 +117,7 @@ GEM
       useragent (~> 0.16)
     actionpack-action_caching (1.2.2)
       actionpack (>= 4.0.0)
-    actionpack-page_caching (1.2.5)
+    actionpack-page_caching (1.2.6)
       actionpack (>= 4.0.0)
     actiontext (8.1.4.1)
       action_text-trix (~> 2.1.15)
@@ -924,7 +924,7 @@ CHECKSUMS
   actionmailer (8.1.4.1) sha256=a7b71dedf744e48dd6751e97350634edce9a2f7beeceac332dcccb91729ad066
   actionpack (8.1.4.1) sha256=8c6f2e7cbd2653ef0539bde1ff20eb3e2e264e366affe56f0ba7f06d3670cb4b
   actionpack-action_caching (1.2.2) sha256=2da245520de40dda6b9bed2151dfed1e68644cf22ca23239966d62d834faaaaf
-  actionpack-page_caching (1.2.5) sha256=4330780b78ceafe627c3e6a7b27aeb5a38069335aa91b5bad70f8c30b458f2f7
+  actionpack-page_caching (1.2.6) sha256=7c0629d6ff5d6530473bf7796ac45623d715f153603f304b6757465cc7d72e36
   actiontext (8.1.4.1) sha256=fb59611dc16e2b6bbfcec66793acfae6cdd64b1e35ef3f9175424f31e62c38da
   actionview (8.1.4.1) sha256=d25b4d9cf8d0c0195ffcfe8b2cf3fcbe6fea54fd7c17f1a9cb8182881463f12b
   activejob (8.1.4.1) sha256=82c4c9311ea1016d5f7f134a0c5f9b6527cad5a6237f5f3f60aa17984ef36229
