@@ -73,7 +73,7 @@ GIT
 
 GIT
   remote: https://github.com/tulibraries/primo
-  revision: 9a5a6eb1269f73d7f9f465c747aa4b1e9ab6e9fc
+  revision: 48457ab4b0d12e2664ff96c90457aac4bbbf0bd3
   branch: main
   specs:
     primo (0.4.0)
