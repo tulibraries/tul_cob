@@ -38,6 +38,8 @@ RSpec.describe "Honeybadger initializer" do
     end
 
     it "ignores errors occurring during the overnight maintenance window" do
+      allow(Rails.env).to receive(:test?).and_return(false)
+      
       travel_to(Time.utc(2024, 1, 1, 6, 0, 0)) do
         notify("Unexpected error while syncing records")
       end
