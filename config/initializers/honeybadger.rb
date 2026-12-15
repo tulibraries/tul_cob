@@ -39,6 +39,7 @@ Honeybadger.configure do |config|
     end_time = Time.now.utc.change(hour: 8, min: 30, sec: 0)
     current_time = Time.now.utc
 
-    notice.halt! if current_time.between?(start_time, end_time)
+    notice.halt! if !Rails.env.test? &&
+      current_time.between?(start_time, end_time)
   end
 end
