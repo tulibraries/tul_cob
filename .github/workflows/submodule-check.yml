@@ -1,0 +1,20 @@
+name: Submodule rollback check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  submodule_rollback_check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - name: Check submodule pointers
+        run: bash .github/scripts/check_submodule_rollbacks.sh HEAD^1 HEAD
