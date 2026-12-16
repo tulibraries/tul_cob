@@ -188,7 +188,10 @@ RSpec.describe "Alma web service requests", type: :request do
       expect(flash[:notice]).to include("There was an error processing your request")
       expect(Alma::BibRequest).not_to have_received(:submit)
       expect(Alma::ItemRequest).not_to have_received(:submit)
-      expect(Honeybadger).to have_received(:notify).with(a_string_including("select"))
+      expect(Honeybadger).to have_received(:notify).with(
+        an_object_having_attributes(message: a_string_including("select")),
+        hash_including(context: hash_including(type: "submit_asrs_request"))
+      )
     end
 
     it "rejects an item request when available item data is explicitly empty" do
