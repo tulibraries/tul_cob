@@ -72,10 +72,11 @@ group :development do
   gem "foreman"
   gem "launchy"
   gem "rack-mini-profiler", require: false
+  gem "rerun"
   gem "ruby-prof"
+  gem "spring"
   gem "stackprof"
   gem "web-console"
-  gem "rerun"
 end
 
 group :development, :test do
@@ -87,7 +88,7 @@ group :development, :test do
 end
 
 group :test do
-  gem "capybara", "~> 3"
+  gem "capybara"
   gem "cuprite"
   gem "database_cleaner"
   gem "factory_bot_rails"
@@ -95,7 +96,6 @@ group :test do
   gem "rspec-rails"
   gem "simplecov"
   gem "simplecov-lcov"
-  gem "spring"
   gem "vcr"
   gem "webmock"
 end
