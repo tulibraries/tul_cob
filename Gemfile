@@ -8,7 +8,6 @@ gem "actionpack-action_caching", "~> 1.2"
 gem "actionpack-page_caching", "~> 1.2"
 gem "alma", git: "https://github.com/tulibraries/alma_rb.git", branch: "main"
 gem "autoprefixer-rails"
-gem "awesome_print"
 gem "bento_search", git: "https://github.com/jrochkind/bento_search.git"
 gem "blacklight", "~> 9"
 gem "blacklight_advanced_search", "~> 8.1"
@@ -19,8 +18,6 @@ gem "bootstrap", ">= 5.3.3"
 gem "bot_challenge_page"
 gem "bootsnap", "1.26.2"
 gem "browser"
-gem "byebug", platform: :mri
-gem "cdm", git: "https://github.com/tulibraries/cdm_rb.git", branch: "master"
 gem "cgi"
 gem "citeproc-ruby"
 gem "csl-styles", "2.0.2"
@@ -33,6 +30,7 @@ gem "cob_web_index", git: "https://github.com/tulibraries/cob_web_index.git",
   branch: "main"
 gem "concurrent-ruby"
 gem "connection_pool", "< 3"
+gem "dalli"
 gem "dartsass-rails"
 gem "devise"
 gem "devise-guests", "~> 0.8"
@@ -56,7 +54,7 @@ gem "okcomputer"
 gem "omniauth"
 gem "omniauth-rails_csrf_protection"
 gem "omniauth-saml"
-gem "omniauth-shibboleth"
+gem "pg"
 gem "popper_js", ">= 2.11.8"
 gem "primo", git: "https://github.com/tulibraries/primo", branch: "main"
 gem "propshaft"
@@ -67,15 +65,11 @@ gem "ruby-saml", "1.18.1"
 gem "skylight"
 gem "importmap-rails"
 gem "stimulus-rails"
-gem "turbolinks", "~> 5"
 gem "turbo-rails"
-gem "twitter-typeahead-rails", "0.11.1"
 gem "tzinfo-data", platforms: [:windows, :jruby]
-gem "uglifier", ">= 1.3.0"
 
 group :development do
   gem "brakeman", require: false
-  gem "flamegraph"
   gem "foreman"
   gem "launchy"
   gem "rack-mini-profiler", require: false
@@ -86,7 +80,8 @@ group :development do
 end
 
 group :development, :test do
-  gem "pry-rails"
+  gem "byebug", platform: :mri
+  gem "pry"
   gem "rubocop"
   gem "rubocop-rails"
   gem "sqlite3"
@@ -105,11 +100,3 @@ group :test do
   gem "vcr"
   gem "webmock"
 end
-
-group :production do
-  gem "pg"
-  # required for using memcached
-  gem "dalli"
-end
-
-gem "recaptcha", "~> 5.21"

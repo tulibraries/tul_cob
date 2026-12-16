@@ -43,15 +43,6 @@ RSpec.describe "cdm search engine", type: :search_engine do
     end
   end
 
-  context "when an error gets thrown while processing CDM" do
-    let(:query) { "query/" }
-
-    it "defaults to 0 finds" do
-      allow(CDM).to receive(:find).with("query%20") { raise StandardError.new("Boo!") }
-      allow(Honeybadger).to receive(:notify).with("Ran into error while try to process CDM: Boo!")
-    end
-  end
-
   describe "#cdm_collection_name" do
     let(:collections_response) do
       [

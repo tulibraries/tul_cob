@@ -29,20 +29,6 @@ RSpec.describe PrimoCentralController, type: :controller do
     ensure
       config.enabled = original_enabled
     end
-
-    before do
-      allow(helpers).to receive(:current_page?).and_return(false)
-      allow(controller).to receive(:bot_challenge?).and_return(true)
-    end
-
-    it "returns the article bot challenge before search tracking and recaptcha" do
-      expect(controller).not_to receive(:recaptcha)
-      expect(controller).not_to receive(:set_current_search_session)
-
-      get :index, params: { q: "article bot challenge characterization" }
-
-      expect(response).to have_http_status(:forbidden)
-    end
   end
 
   describe "show action" do
@@ -88,55 +74,6 @@ RSpec.describe PrimoCentralController, type: :controller do
         expect(response).to redirect_to "/articles"
         expect(flash[:error]).to eq("Your search has timed out. You may have exceeded the maximum number of pages allowed for Article search results in Library Search.")
       end
-    end
-  end
-
-  describe "recaptcha enabled" do
-    around do |example|
-      original = Rails.configuration.features[:recaptcha]
-      Rails.configuration.features[:recaptcha] = true
-      example.run
-    ensure
-      Rails.configuration.features[:recaptcha] = original
-    end
-
-    before do
-      stub_const("ENV", ENV.to_h.merge("RECAPTCHA_SITE_KEY" => "foo"))
-      allow(controller).to receive(:verify_recaptcha).and_return(false)
-    end
-
-    context "with regular query" do
-      it "should not allow article searches" do
-        expect { get :index, params: { q: "foo " } }.to raise_error(Recaptcha::VerifyError)
-      end
-    end
-
-    context "with facet query" do
-      it "should not allow article searches" do
-        expect { get :index, params: { q: "foo " } }.to raise_error(Recaptcha::VerifyError)
-      end
-    end
-  end
-
-  describe "recaptcha disabled" do
-    around do |example|
-      original = Rails.configuration.features[:recaptcha]
-      Rails.configuration.features[:recaptcha] = false
-      example.run
-    ensure
-      Rails.configuration.features[:recaptcha] = original
-    end
-
-    before do
-      stub_const("ENV", ENV.to_h.merge("RECAPTCHA_SITE_KEY" => "foo"))
-    end
-
-    it "skips recaptcha checks" do
-      expect(controller).not_to receive(:verify_recaptcha)
-
-      get :index, params: { q: "foo" }
-
-      expect(response).to have_http_status(:ok)
     end
   end
 end

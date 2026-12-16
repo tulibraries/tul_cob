@@ -5,47 +5,12 @@ class PrimoCentralController < CatalogController
   include CatalogConfigReinit
   include Blacklight::Document::Export
 
-  before_action :recaptcha, only: [ :index ]
 
   helper_method :browse_creator
   helper_method :tags_strip
   helper_method :solr_range_queries_to_a
 
   bot_challenge only: [:index], if: -> { bot_challenge? }
-
-  def recaptcha
-    return unless ::FeatureFlags.recaptcha?(params)
-    # Do not enable for logged in users.
-    return if current_user
-
-    # skip if recaptcha site key not set (using as feature flag)
-    return if ENV["RECAPTCHA_SITE_KEY"].blank?
-
-    # only verify once per session.
-    return if session["recaptcha_verified"]
-
-    # skip if request is coming from Honeybadger
-    honey_badger_token = request.headers["Honeybadger-Token"]
-    configured_honeybadger_token = Rails.configuration.apis.dig(:honeybadger, :token)
-    return if honey_badger_token.present? && honey_badger_token == configured_honeybadger_token
-
-    @recaptcha_action = "articles_search"
-
-    # skip if referred from app.
-    return if request.referer.present? && URI.parse(request.referer).host == request.host
-
-    # skip if nothing to query.
-    return if params["q"].blank? && params["f"].blank?
-
-    # Set minimum_score, converting environment variable to float.
-    minimum_score = (ENV["RECAPTCHA_MINIMUM_SCORE"] || "0.9").to_f
-
-    if !verify_recaptcha(action: @recaptcha_action, minimum_score: minimum_score)
-      raise Recaptcha::VerifyError.new("recaptcha verification failed for #{@recaptcha_action}")
-    else
-      session["recaptcha_verified"] = true
-    end
-  end
 
   rescue_from ArticleNotFound, with: :invalid_document_id_error
   rescue_from Net::ReadTimeout, with: :net_read_timeout_rescue
