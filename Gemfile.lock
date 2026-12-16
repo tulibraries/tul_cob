@@ -845,7 +845,6 @@ DEPENDENCIES
   omniauth-rails_csrf_protection
   omniauth-saml
   pg
-  popper_js (>= 2.11.8)
   primo!
   propshaft
   pry
