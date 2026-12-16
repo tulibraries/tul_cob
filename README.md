@@ -211,8 +211,16 @@ Note: If you make an update to cob_web_index, you will need to run `bundle updat
 
 `bundle exec rspec` assuming you already have the test records in your test solr.
 
-JavaScript feature specs (`js: true`) use Cuprite. Install Google Chrome or Chromium before running them; Cuprite discovers the browser automatically. For a browser in a nonstandard location, set `BROWSER_PATH=/absolute/path/to/browser` when running RSpec. CI and `make add-testing-deps` install Chromium without ChromeDriver.
+JavaScript feature specs (`js: true`) use Cuprite (configured in `spec/rails_helper.rb`). Install Google Chrome or Chromium before running them; Cuprite discovers the browser automatically. For a browser in a nonstandard location, set `BROWSER_PATH=/absolute/path/to/browser` when running RSpec. CI and `make add-testing-deps` install Chromium without ChromeDriver.
 
 Run `bundle exec rspec --tag js` to check only the JavaScript feature specs.
+
+To watch a JS spec run in a visible browser, turn off headless mode and optionally slow each step down (in seconds):
+
+```sh
+HEADLESS=false SLOWMO=0.5 bundle exec rspec spec/features/advanced_search_spec.rb
+```
+
+When a JS feature spec fails, a screenshot is saved to `tmp/capybara/`. In CI, these are uploaded as the `capybara-screenshots` artifact on failed runs.
 
 `bundle exec rubocop` to run the trails linter, use the -A flag to autocorrect autocorrectables.

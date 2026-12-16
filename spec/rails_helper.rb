@@ -14,18 +14,20 @@ require "capybara/cuprite"
 require "view_component/test_helpers"
 
 # Add additional requires below this line. Rails is not loaded until this point!
+Capybara.javascript_driver = :cuprite_chrome
 Capybara.default_max_wait_time = 5
+Capybara.save_path = Rails.root.join("tmp/capybara")
 
-Capybara.register_driver :cuprite do |app|
+Capybara.register_driver :cuprite_chrome do |app|
   Capybara::Cuprite::Driver.new(
     app,
+    process_timeout: 20,
+    timeout: 10,
+    window_size: [1200, 800],
+    headless: ENV["HEADLESS"] != "false",
+    slowmo: ENV["SLOWMO"]&.to_f,
     browser_options: { "no-sandbox" => nil, "disable-dev-shm-usage" => nil }
   )
-end
-
-# Capybara
-Capybara.configure do |config|
-  config.javascript_driver = :cuprite
 end
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -84,6 +86,10 @@ RSpec.configure do |config|
   config.include ViewComponent::TestHelpers, type: :component
   config.include ViewComponent::SystemTestHelpers, type: :component
   config.include Capybara::RSpecMatchers, type: :component
+
+  config.after(:each, js: true) do |example|
+    page.save_screenshot("#{example.full_description.parameterize}.png") if example.exception
+  end
 end
 
 FactoryBot.define do

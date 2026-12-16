@@ -76,6 +76,14 @@ jobs:
           $DC bundle exec rails ci RAILS_ENV=test
           docker cp tul_cob-app-1:/app/coverage/lcov/app.lcov ./app.lcov
 
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capybara-screenshots
+          path: tmp/capybara/
+          if-no-files-found: ignore
+
       - name: Upload coverage to Coveralls
         uses: coverallsapp/github-action@v2
         with:
