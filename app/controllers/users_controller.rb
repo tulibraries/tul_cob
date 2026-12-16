@@ -88,7 +88,7 @@ class UsersController < ApplicationController
       renew_results = current_user.renew_selected(params[:loan_ids])
       @renew_responses = multiple_renew_responses(renew_results, params[:loan_ids])
       logger.info "RENEWAL STATUS:"
-      logger.info ap(@renew_responses)
+      logger.info { @renew_responses.inspect }
 
       respond_to do |format|
         format.json do
