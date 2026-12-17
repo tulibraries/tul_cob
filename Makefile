@@ -105,6 +105,7 @@ build:
 		--tag $(HARBOR)/$(IMAGE):latest \
 		--file .docker/app/Dockerfile \
 		--progress plain \
+		--pull \
 		--no-cache .  | tee ./log/cob-docker-build.log
 
 shell:

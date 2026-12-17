@@ -91,6 +91,10 @@ RUN apk add -U --no-cache \
     shared-mime-info=2.4-r7 \
     tzdata=${TZDATA_VERSION}
 
+# Remove once the base image includes BusyBox 1.38.0-r10 or newer
+# and the rebuilt app image passes the security scan.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
+
 # Copy compiled gems and assets from the builder stage
 COPY --from=builder /usr/local/bundle /usr/local/bundle
 COPY --from=builder /app /app
