@@ -70,7 +70,6 @@ gem "tzinfo-data", platforms: [:windows, :jruby]
 group :development do
   gem "brakeman", require: false
   gem "foreman"
-  gem "launchy"
   gem "rack-mini-profiler", require: false
   gem "rerun"
   gem "ruby-prof"
@@ -81,6 +80,7 @@ end
 
 group :development, :test do
   gem "byebug", platform: :mri
+  gem "launchy"
   gem "pry"
   gem "rubocop"
   gem "rubocop-rails"
