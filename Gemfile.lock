@@ -64,7 +64,7 @@ GIT
 
 GIT
   remote: https://github.com/tulibraries/primo
-  revision: 48457ab4b0d12e2664ff96c90457aac4bbbf0bd3
+  revision: c1b1780b7551c4e358f10968888a2a8390deaf4c
   branch: main
   specs:
     primo (0.4.0)
@@ -246,7 +246,7 @@ GEM
       time (< 1.0)
     csl-styles (2.0.2)
       csl (~> 2.0)
-    csv (3.3.7)
+    csv (3.3.8)
     cuprite (1.0)
       capybara (~> 3.0)
       ferrum (~> 1.0)
@@ -939,7 +939,7 @@ CHECKSUMS
   crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
   csl (2.5.0) sha256=8295af0f424e3fd55fdd723a26cfb7d2358cd94dcebb90b3bd0bdbd300d41a4d
   csl-styles (2.0.2) sha256=a48007d8a60307825de140dc2adaacc0b7186f2d1042f7e839eb47fce051de98
-  csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
+  csv (3.3.8) sha256=1cac2923c8aace44c53f43953ab4ba38f347f4edccccec31c1e6036c09bf8a07
   cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
   dalli (5.5.1) sha256=d682b1494e8ccb88a8f55dbb759c75de38743640b34efc0e91a5d2c0f9ee89ba
   dartsass-rails (0.5.1) sha256=f19510fb1b29c76c1739a06954d615f1d20ad653b6fc668dd7c68542bb303a1a
