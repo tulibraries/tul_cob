@@ -46,7 +46,7 @@ GIT
 
 GIT
   remote: https://github.com/tulibraries/cob_web_index.git
-  revision: db1ea8afecb057fbcba0254b9eb8a39716d4b361
+  revision: 562fce563f43dd30103954cac8db3003764afa9c
   branch: main
   specs:
     cob_web_index (0.1.0)
